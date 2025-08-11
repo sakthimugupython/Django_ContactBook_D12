@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Detail</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f8f9fa; }
+    .container { max-width: 800px; margin:40px auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 10px #0001; }
+    .button { background:#007bff; color:#fff; padding:8px 12px; border-radius:6px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% if messages %}
+      <ul style="list-style:none; padding:0; margin:0 0 10px 0;">
+        {% for message in messages %}
+          <li style="background:#e6ffed; border:1px solid #b7eb8f; color:#155724; padding:8px 10px; border-radius:6px; margin-bottom:6px;">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <h2>{{ object.name }}</h2>
+    <p><strong>Email:</strong> {{ object.email }}</p>
+    <p><strong>Phone:</strong> {{ object.phone }}</p>
+    <p><strong>Notes:</strong><br>{{ object.notes|linebreaksbr }}</p>
+    <div>
+      <a class="button" href="{% url 'contact-list' %}">Back</a>
+      <a class="button" style="background:#17a2b8;" href="{% url 'contact-edit' object.pk %}">Edit</a>
+      <a class="button" style="background:#dc3545;" href="{% url 'contact-delete' object.pk %}">Delete</a>
+    </div>
+  </div>
+</body>
+</html>

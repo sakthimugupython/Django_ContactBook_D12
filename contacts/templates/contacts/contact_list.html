@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Contacts</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f8f9fa; }
+    header { background:#343a40; color:#fff; padding:14px 20px; }
+    .container { max-width: 900px; margin:20px auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 10px #0001; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .button { background:#007bff; color:#fff; padding:8px 12px; border-radius:6px; text-decoration:none; }
+    .item { border:1px solid #eee; padding:12px; margin-bottom:8px; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <header><h1>My Contacts</h1></header>
+  <div class="container">
+    {% if messages %}
+      <ul style="list-style:none; padding:0; margin:0 0 10px 0;">
+        {% for message in messages %}
+          <li style="background:#e6ffed; border:1px solid #b7eb8f; color:#155724; padding:8px 10px; border-radius:6px; margin-bottom:6px;">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="topbar">
+      <div>Logged in as {{ request.user.username }}</div>
+      <div>
+        <a class="button" href="{% url 'contact-add' %}">+ New Contact</a>
+        <a class="button" href="{% url 'feedback' %}">Send Feedback</a>
+        <form method="post" action="{% url 'logout' %}" style="display:inline-block; margin-left:6px;">
+          {% csrf_token %}
+          <button type="submit" class="button" style="background:#6c757d;">Logout</button>
+        </form>
+      </div>
+    </div>
+
+    {% for c in contacts %}
+      <div class="item">
+        <div><strong>{{ c.name }}</strong> • {{ c.email }} • {{ c.phone }}</div>
+        <div style="margin:6px 0;">{{ c.notes|linebreaksbr }}</div>
+        <div>
+          <a class="button" href="{% url 'contact-detail' c.pk %}">View</a>
+          <a class="button" style="background:#17a2b8;" href="{% url 'contact-edit' c.pk %}">Edit</a>
+          <a class="button" style="background:#dc3545;" href="{% url 'contact-delete' c.pk %}">Delete</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>No contacts yet.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>
